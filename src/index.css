@@ -1,0 +1,588 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Custom variants for dark mode */
+@custom-variant dark (&:is(.dark *));
+
+/* Theme mapping for Tailwind */
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-primary: var(--font-primary);
+}
+
+:root {
+  /* Border radius */
+  --radius: 0.625rem;
+
+  /* Colors */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  /* PRIMARY COLOR */
+  --primary: #f04438;
+  --primary-foreground: #ffffff;
+
+  --secondary: #212636;
+  --secondary-foreground: oklch(0.205 0 0);
+
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+
+  --destructive: oklch(0.577 0.245 27.325);
+
+  --slateV: #667085;
+  --slateV-400: #8a94a6;
+  --grayV: #7b8191;
+  --border100: #ededf5;
+  --border200: #f3f3f3;
+  --body-bg: #f9fbfb;
+
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+
+  /* Font */
+  --font-primary: "Poppins", sans-serif;
+  --font-secondary: "Roboto", sans-serif;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+
+  /* PRIMARY COLOR DARK VARIANT */
+  --primary: #f04438;
+  --primary-foreground: #ffffff;
+
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+
+  --destructive: oklch(0.704 0.191 22.216);
+
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  /* Font stays same */
+  --font-primary: "Inter", sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    font-family: var(--font-primary);
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--body-bg);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Roboto", sans-serif;
+}
+
+p {
+  font-family: "Poppins", sans-serif;
+  /* font-size: 14px;
+  line-height: 1.6; */
+  /* color: var(--slateV); */
+}
+
+.border1 {
+  border: 1px solid #f3f3f3;
+}
+
+input,
+textarea,
+select {
+  box-shadow: none;
+  outline: none;
+}
+
+textarea:focus {
+  border: 1px solid var(--primary);
+}
+
+input:focus {
+  border: 1px solid var(--primary);
+}
+
+select:focus {
+  border: 1px solid var(--primary);
+}
+
+/* placeholder default color set */
+::-webkit-input-placeholder {
+  color: #b3b3b3;
+  opacity: 1;
+  font-size: 13px;
+}
+
+:-moz-placeholder {
+  color: #b3b3b3;
+  opacity: 1;
+  font-size: 13px;
+}
+
+::-moz-placeholder {
+  color: #b3b3b3;
+  opacity: 1;
+  font-size: 13px;
+}
+
+:-ms-input-placeholder {
+  color: #b3b3b3;
+  opacity: 1;
+  font-size: 13px;
+}
+
+::placeholder {
+  color: #b3b3b3;
+  opacity: 1;
+  font-size: 13px;
+}
+
+/* custom css here */
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide .overflow-x-auto {
+  scrollbar-width: none;
+}
+
+.modal_wrapper {
+  height: calc(100vh - 40px);
+  overflow-y: scroll;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  padding: 12px !important;
+}
+
+/* authentication page bubble animation here */
+.bubble {
+  position: absolute;
+  bottom: -150px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  animation-name: floatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  opacity: 0.3;
+  will-change: transform;
+}
+
+.bubble-1 {
+  width: 40px;
+  height: 40px;
+  left: 5%;
+  animation: floatUp 26s linear infinite -5s;
+}
+
+.bubble-2 {
+  width: 70px;
+  height: 70px;
+  left: 12%;
+  animation: floatUp 22s linear infinite -12s;
+}
+
+.bubble-3 {
+  width: 110px;
+  height: 110px;
+  left: 20%;
+  animation: floatUp 30s linear infinite -18s;
+}
+
+.bubble-4 {
+  width: 55px;
+  height: 55px;
+  left: 28%;
+  animation: floatUp 20s linear infinite -8s;
+}
+
+.bubble-5 {
+  width: 90px;
+  height: 90px;
+  left: 35%;
+  animation: floatUp 26s linear infinite -15s;
+}
+
+.bubble-6 {
+  width: 60px;
+  height: 60px;
+  left: 42%;
+  animation: floatUp 18s linear infinite -6s;
+}
+
+.bubble-7 {
+  width: 140px;
+  height: 140px;
+  left: 50%;
+  animation: floatUp 34s linear infinite -22s;
+}
+
+.bubble-8 {
+  width: 75px;
+  height: 75px;
+  left: 58%;
+  animation: floatUp 24s linear infinite -10s;
+}
+
+.bubble-9 {
+  width: 100px;
+  height: 100px;
+  left: 65%;
+  animation: floatUp 27s linear infinite -17s;
+}
+
+.bubble-10 {
+  width: 50px;
+  height: 50px;
+  left: 72%;
+  animation: floatUp 19s linear infinite -7s;
+}
+
+.bubble-11 {
+  width: 120px;
+  height: 120px;
+  left: 78%;
+  animation: floatUp 32s linear infinite -20s;
+}
+
+.bubble-12 {
+  width: 65px;
+  height: 65px;
+  left: 84%;
+  animation: floatUp 21s linear infinite -9s;
+}
+
+.bubble-13 {
+  width: 95px;
+  height: 95px;
+  left: 88%;
+  animation: floatUp 25s linear infinite -14s;
+}
+
+.bubble-14 {
+  width: 45px;
+  height: 45px;
+  left: 92%;
+  animation: floatUp 17s linear infinite -5s;
+}
+
+.bubble-15 {
+  width: 130px;
+  height: 130px;
+  left: 96%;
+  animation: floatUp 36s linear infinite -25s;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.9);
+  }
+
+  100% {
+    transform: translateY(-120vh) scale(1.2);
+  }
+}
+
+/* custom pulse animation */
+@keyframes notification-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.2;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 0.3;
+  }
+
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.notification-pulse {
+  animation: notification-pulse 1.8s ease-out infinite;
+}
+
+/* donut chart pie chart custom css */
+.donut_wrapper .apexcharts-legend {
+  top: 250px !important;
+}
+
+@media (min-width: 425px) {
+  .services_wrapper .apexcharts-legend-series {
+    margin-top: 40px !important;
+  }
+}
+
+@media (min-width: 640px) {
+  .donut_wrapper .apexcharts-legend {
+    top: 300px !important;
+  }
+
+  .services_wrapper .apexcharts-legend-series {
+    margin-top: 0 !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .donut_wrapper .apexcharts-legend {
+    top: 300px !important;
+  }
+
+  .services_wrapper .apexcharts-legend-series {
+    margin-top: 0px !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .all_modal.modal_wrapper {
+    min-width: 800px;
+  }
+  .setting_wrapper .sidebar{
+    flex: 0 0 300px;
+    height: calc(100vh - 30px);
+    overflow-y: scroll;
+    scrollbar-width: none;
+  }
+  .setting_wrapper .right_content{
+    flex: 1;
+    height: calc(100vh - 30px);
+    overflow-y: scroll;
+    scrollbar-width: none;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1280px) {
+  .donut_wrapper .apexcharts-legend {
+    top: 200px !important;
+  }
+
+  .services_wrapper .apexcharts-legend-series {
+    margin-top: 40px !important;
+  }
+
+  .all_modal.modal_wrapper {
+    min-width: 580px;
+  }
+}
+
+
+@media (min-width: 1280px) {
+  .donut_wrapper .apexcharts-legend {
+    top: 250px !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .services_wrapper .apexcharts-legend-series {
+    margin-top: 40px !important;
+  }
+}
+
+@media (min-width: 1440px) {
+  .donut_wrapper .apexcharts-legend {
+    top: 300px !important;
+  }
+
+  .services_wrapper .apexcharts-legend-series {
+    margin-top: 0 !important;
+  }
+}
+
+/* apex chart custom css here */
+.apexcharts-toolbar .apexcharts-zoomin-icon {
+  display: none;
+}
+
+.apexcharts-toolbar .apexcharts-zoomout-icon {
+  display: none;
+}
+
+.apexcharts-toolbar .apexcharts-zoom-icon.apexcharts-selected {
+  display: none;
+}
+
+.apexcharts-toolbar .apexcharts-pan-icon {
+  display: none;
+}
+
+.apexcharts-toolbar .apexcharts-reset-icon {
+  display: none;
+}
+
+.multiple_wrapper .apexcharts-title-text {
+  font-size: 12px;
+}
+
+@media (min-width: 500px) {
+  .multiple_wrapper .apexcharts-title-text {
+    font-size: 14px;
+  }
+}
+
+.apexcharts-menu.apexcharts-menu-open {
+  min-width: 120px;
+}
+
+.ageing_wrapper .apexcharts-legend {
+  left: 0 !important;
+}
+
+/* shadcn modal and dialog customizatio */
+.modal_wrapper button[data-slot="dialog-close"] {
+  background-color: var(--primary);
+  color: white;
+  margin-right: -3px;
+  margin-top: -6px;
+  display: block;
+  cursor: pointer;
+}
+
+/* works page header top right button modal custom css here */
+.tiptap.ProseMirror {
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 8px;
+}
+
+/* track (background) */
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-left: 1px solid oklch(0.922 0 0);
+}
+
+/* draggable thumb */
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #f04438;
+  border-radius: 8px;
+}
+
+/* hover state */
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.card_title {
+  position: relative;
+}
+.card_title::before {
+  position: absolute;
+  content: "";
+  top: 50%;
+  left: 0;
+  bottom: 0;
+  width: 3px;
+  height: 15px;
+  background: var(--primary);
+  border-radius: 30px;
+  transform: translateY(-50%);
+}
+
+
+
+.donut_wrapper .apexcharts-legend {
+  position: relative;
+  top: 240px !important;
+}
+
+@media (min-width: 1240px) {
+  .main_wrapper .left_grid {
+    flex: 0 0 65%;
+  }
+  .main_wrapper .right_grid {
+    flex: 1;
+  }
+}
+
+
+.profile_active::before {
+  position: absolute;
+  content: "";
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: green;
+  top: 8px;
+  right: -8px;
+  border: 3px solid #fff;
+}
+
+/* settings page style here */
+.accordion_trigger_wrapper .lucide.lucide-chevron-down {
+  display: none;
+}
+.accordion_trigger_wrapper:last-child {
+  border-bottom: 1px solid #f3f4f6;
+}

@@ -1,0 +1,22 @@
+/* width / height */
+.task-calender::-webkit-scrollbar {
+    width: 5px;
+    height: 8px;
+}
+
+/* track (background) */
+.task-calender::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-left: 1px solid oklch(0.922 0 0);
+}
+
+/* draggable thumb */
+.task-calender::-webkit-scrollbar-thumb {
+    background: #f04438;
+    border-radius: 8px;
+}
+
+/* hover state */
+.task-calender::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
